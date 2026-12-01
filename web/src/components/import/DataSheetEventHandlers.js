@@ -51,19 +51,20 @@ class DataSheetEventHandlers {
     return context.undoStack.length;
   }
 
-  resetContext() {
-    this.context = this.context || {};
-    this.context.errorList = {};
-    this.context.errors = [];
-    this.context.focusedRows = [];
-    this.context.highlighted = [];
-    this.context.pasteMode = false;
-    this.context.pendingPasteUndo = [];
-    this.context.putRowIds = [];
-    this.context.rowData = [];
-    this.context.rowPos = [];
-    this.context.summary = [];
-    this.context.useOverlay = 'Loading';
+  resetContext(context) {
+    context.errorList = {};
+    context.errors = [];
+    context.focusedRows = [];
+    context.highlighted = [];
+    context.pasteMode = false;
+    context.pendingPasteUndo = [];
+    context.putRowIds = [];
+    context.rowData = [];
+    context.rowPos = [];
+    context.summary = [];
+    context.useOverlay = 'Loading';
+    context.undoStack = [];
+    context.fullRefresh = false;
   }
 
   dateComparator(date1, date2) {
