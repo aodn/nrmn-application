@@ -110,7 +110,7 @@ const DataSheetView: React.FC<DataSheetViewProps> = ({ onIngest, roles }) => {
   };
 
   const reload = useCallback((api: GridApi, id: string, completion: (job: JobType) => void, isAdmin: boolean) => {
-    eh.resetContext();
+    eh.resetContext(context);
     context.isAdmin = isAdmin;
 
     getDataJob(id).then((res: AxiosResponse<JobResponse>) => {
